@@ -1,0 +1,101 @@
+# ============================================================
+#  SunucuLobi ayarlari
+#  Yazilar MiniMessage formatindadir: <red>kirmizi</red>, <bold>, <gradient:red:gold>...
+#  Degistirdikten sonra oyunda /lobireload yaz.
+# ============================================================
+
+# Lobinin bulundugu dunyanin adi (Aternos'ta genelde "world")
+lobby-world: world
+
+# Oyuncu girince lobiye isinlansin mi?
+teleport-on-join: true
+
+# Oyuncu girince envanteri temizlensin mi? (Skyblock esyalarini silebilir, dikkat!)
+clear-inventory-on-join: false
+
+# Giris / cikis mesajlari. Bos birakirsan mesaj gosterilmez.
+join-message: "<green>+ <white><player> <gray>sunucuya katildi"
+quit-message: "<red>- <white><player> <gray>sunucudan ayrildi"
+
+lobby:
+  # Lobi dunyasinda hasar, aclik, blok kirma/koyma kapali olsun
+  no-damage: true
+  no-hunger: true
+  # Lobide hep gunduz ve hava acik
+  always-day: true
+  # Yonetici olmayanlar lobide ADVENTURE modunda olsun (lobiden cikinca SURVIVAL'a doner)
+  adventure-mode: true
+
+# Hotbar'daki pusula (oyun secici)
+selector:
+  enabled: true
+  slot: 4            # 0-8 arasi, 4 = ortadaki
+  name: "<gold><bold>Oyun Secici <gray>(Sag Tik)"
+  lore:
+    - "<gray>Oyun secmek icin sag tikla!"
+
+# Oyun secme menusu
+menu:
+  title: "<dark_gray>Oyun Secici"
+  rows: 3
+  filler: GRAY_STAINED_GLASS_PANE
+  games:
+    bedwars:
+      slot: 10
+      material: RED_BED
+      name: "<red><bold>Bedwars"
+      lore:
+        - "<gray>Yatagini koru, rakiplerini yok et!"
+        - ""
+        - "<yellow>Katilmak icin tikla!"
+      # Menuye tiklayinca OYUNCU olarak calistirilacak komut (basinda / olmadan).
+      # Kurdugun Bedwars plugininin komutuna gore degistir. Ornek: "bw join" veya "bw gui"
+      command: "bw join"
+    skyblock:
+      slot: 12
+      material: GRASS_BLOCK
+      name: "<green><bold>Skyblock"
+      lore:
+        - "<gray>Gokteki adanda hayatta kal ve buyut!"
+        - ""
+        - "<yellow>Katilmak icin tikla!"
+      # BentoBox + BSkyBlock icin genelde "island" veya "is"
+      command: "island"
+    skywars:
+      slot: 14
+      material: ENDER_EYE
+      name: "<aqua><bold>SkyWars"
+      lore:
+        - "<gray>Adalarda savas, son hayatta kalan kazanir!"
+        - ""
+        - "<yellow>Katilmak icin tikla!"
+      command: "sw join"
+    survivalgames:
+      slot: 16
+      material: IRON_SWORD
+      name: "<gold><bold>Survival Games"
+      lore:
+        - "<gray>Sandiklari topla, savas, hayatta kal!"
+        - ""
+        - "<yellow>Katilmak icin tikla!"
+      command: "sg join"
+
+# Scoreboard (ekranin sagindaki panel) - sadece lobi dunyasinda gorunur
+# Kullanabilecegin degiskenler: <player> <online> <max>
+scoreboard:
+  enabled: true
+  title: "<gold><bold>SUNUCU ADI"
+  lines:
+    - ""
+    - "<white>Oyuncu: <green><player>"
+    - "<white>Cevrimici: <green><online><gray>/<max>"
+    - ""
+    - "<yellow>ip.aternos.me"
+
+messages:
+  prefix: "<dark_gray>[<gold>Lobi<dark_gray>] <gray>"
+  only-player: "<red>Bu komutu sadece oyuncular kullanabilir."
+  teleported: "Lobiye isinlandin."
+  lobby-set: "<green>Lobi spawn noktasi ayarlandi."
+  reloaded: "<green>Ayarlar yeniden yuklendi."
+  no-command: "<red>Bu oyun icin henuz bir komut ayarlanmamis (config.yml)."

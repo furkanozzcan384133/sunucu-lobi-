@@ -1,0 +1,22 @@
+name: SunucuLobi
+version: '${project.version}'
+main: com.sunucu.lobi.LobbyPlugin
+api-version: '1.21'
+description: Lobi, oyun secme menusu, scoreboard ve lobi korumasi
+commands:
+  lobi:
+    description: Lobiye isinlan
+    aliases: [hub, lobby]
+  oyunlar:
+    description: Oyun secme menusunu ac
+    aliases: [games]
+  setlobi:
+    description: Lobi spawn noktasini bulundugun yere ayarla
+    permission: lobi.admin
+  lobireload:
+    description: Ayarlari yeniden yukle
+    permission: lobi.admin
+permissions:
+  lobi.admin:
+    description: Lobi yonetimi ve lobide yapi kurma (yaratici modda)
+    default: op
